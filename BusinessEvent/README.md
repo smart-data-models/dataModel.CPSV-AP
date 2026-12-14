@@ -9,7 +9,7 @@ This class represents a Business Event, which specialises Event. A Business Even
 The property type, whose URI is dct:type in the CPSV-AP v2.2.1 specification is translated to eventType to resolve ambiguity with property type from ETSI NGSI-LD core context.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/BusinessEvent/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/BusinessEvent/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.CPSV-AP/blob/master/BusinessEvent/doc/spec.md)
 

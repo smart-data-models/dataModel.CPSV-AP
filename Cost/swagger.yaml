@@ -1,52 +1,97 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Cost: 
-      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/model.yaml#/Cost"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/swagger.yaml
 info:
-  description:  |
-    The Cost class represents any costs related to the execution of a Public Service that the Agent consuming it needs to pay.
   title: Cost
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Cost
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/examples/example-normalized.jsonld"
+  description: The Cost class represents any costs related to the execution of a Public Service that the Agent consuming it needs to pay.
+  version: 0.0.2
+externalDocs:
+  description: Cost data model
+  url: https://github.com/smart-data-models/dataModel.CPSV-AP/tree/master/Cost
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCostEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Cost
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Cost'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:Cost:a9cfc60c-f824-4d57-a2c1-afdc2a0c5889
+                    type: Cost
+                    identifier: http://cefat4cities.crosslang.com/content/Costa9cfc60cf8244d57a2c1afdc2a0c5889
+                    value: 12.3
+                    currency: EUR
+                    description: Het wettigen van een handtekening is gratis.
+                    isDefinedBy:
+                    - urn:ngsi-ld:CPSV-AP:PublicOrganisation:1656c45a-8b9e-46d5-8371-81c6dd0cced5
+                    - urn:ngsi-ld:CPSV-AP:PublicOrganisation:1656c45a-5a3e-2d9a-8371-81c6ad0cced5
+                    ifAccessedThrough: urn:ngsi-ld:CPSV-AP:Channel:8566c45a-8b9e-46d5-8371-81c6dd0cced5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:Cost:a9cfc60c-f824-4d57-a2c1-afdc2a0c5889
+                    type: Cost
+                    identifier:
+                      type: Property
+                      value: http://cefat4cities.crosslang.com/content/Costa9cfc60cf8244d57a2c1afdc2a0c5889
+                    value:
+                      type: Property
+                      value: 12.3
+                    currency:
+                      type: Property
+                      value: EUR
+                    description:
+                      type: Property
+                      value: Het wettigen van een handtekening is gratis.
+                    isDefinedBy:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:PublicOrganisation:1656c45a-8b9e-46d5-8371-81c6dd0cced5
+                      - urn:ngsi-ld:CPSV-AP:PublicOrganisation:1656c45a-5a3e-2d9a-8371-81c6ad0cced5
+                    ifAccessedThrough:
+                      type: Property
+                      value: urn:ngsi-ld:CPSV-AP:Channel:8566c45a-8b9e-46d5-8371-81c6dd0cced5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+components:
+  schemas:
+    Cost:
+      $ref: https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/model.yaml#/Cost

@@ -7,7 +7,7 @@ Version: 0.0.1
 The Rule class represents a document that sets out the specific rules, guidelines or procedures that the Public Service follows. It includes the terms of service, licence, and authentication requirements of the Public Service.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.CPSV-AP/blob/master/Rule/doc/spec.md)
 

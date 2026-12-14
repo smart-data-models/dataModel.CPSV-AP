@@ -1,52 +1,201 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PublicService: 
-      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/model.yaml#/PublicService"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/swagger.yaml
 info:
-  description:  |
-    A Public Service is a mandatory or discretionary set of activities performed, or able to be performed, by or on behalf of a public organisation, publicly funded and arise from public policy.
   title: PublicService
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PublicService
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/examples/example-normalized.jsonld"
+  description: A Public Service is a mandatory or discretionary set of activities performed, or able to be performed, by or on behalf of a public organisation, publicly funded and arise from public policy.
+  version: 0.0.1
+externalDocs:
+  description: PublicService data model
+  url: https://github.com/smart-data-models/dataModel.CPSV-AP/tree/master/PublicService
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPublicServiceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PublicService
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PublicService'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:PublicService:4157c56b-754b-4f92-b4b1-0256b9a472d2
+                    type: PublicService
+                    identifier: https://www.yrityssuomi.fi/en/palvelu/-/palvelu/electronicapplicationforatrademark?region=helsinki
+                    name: Electronic application for a trademark
+                    description: A trademark is a symbol that distinguishes goods and services from the similar goods and services of others. A trademark is a symbol that distinguishes goods and services from the similar goods and services of others. A trademark is a symbol which distinguishes the goods and services of a company from the similar goods and services of other companies. A trademark acts as a means of distinction in the market. A trademark is also an exclusive right. It gives the holder the exclusive right to use the mark in the marketing, packaging or business documents of the goods or services or in any other way, including orally. There are different types of trademarks. A trademark can, for example be, a word, figure, slogan or even a sound. Property Value When you register your trademark, you will obtain protection for it for ten years. The protection provided by registration begins on the date of application and can be renewed every ten years.
+                    keyword: []
+                    sector:
+                    - A1.1.5
+                    - A1.1.6
+                    - A1.1.9
+                    thematicArea:
+                    - social
+                    - protection
+                    - health
+                    - recreation
+                    - culture and religion
+                    - family
+                    - traveling
+                    - economic
+                    - affairs
+                    - tax
+                    - staff
+                    - environment
+                    publicServiceType:
+                    - Public Service
+                    language:
+                    - http://publications.europa.eu/resource/authority/language/ENG
+                    status: UnderDevelopment
+                    spatial:
+                    - http://publications.europa.eu/resource/authority/atu/FIN
+                    processingTime: P2Y9M5DT6H5M20S
+                    isGroupedBy:
+                    - http://europa.eu/youreurope/businessOntology#start-grow
+                    hasCriterion:
+                    - urn:ngsi-ld:CPSV-AP:CriterionRequirement:4157c56b-754b-4f92-b4b1-0256b9a472d2
+                    - urn:ngsi-ld:CPSV-AP:CriterionRequirement:4157c56b-754b-5d34-b4b1-0256b9a472d2
+                    hasCompetentAuthority: urn:ngsi-ld:CPSV-AP:PublicOrganization:8566c45a-8b9e-46d5-8371-81c8ad002362
+                    hasInput:
+                    - urn:ngsi-ld:CPSV-AP:Evidence:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                    - urn:ngsi-ld:CPSV-AP:Evidence:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    follows:
+                    - urn:ngsi-ld:CPSV-AP:Rule:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                    - urn:ngsi-ld:CPSV-AP:Rule:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    hasContactPoint:
+                    - urn:ngsi-ld:CPSV-AP:ContactPoint:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                    - urn:ngsi-ld:CPSV-AP:ContactPoint:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    hasCost:
+                    - urn:ngsi-ld:CPSV-AP:Cost:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                    - urn:ngsi-ld:CPSV-AP:Cost:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:PublicService:4157c56b-754b-4f92-b4b1-0256b9a472d2
+                    type: PublicService
+                    identifier:
+                      type: Property
+                      value: https://www.yrityssuomi.fi/en/palvelu/-/palvelu/electronicapplicationforatrademark?region=helsinki
+                    name:
+                      type: Property
+                      value: Electronic application for a trademark
+                    description:
+                      type: Property
+                      value: A trademark is a symbol that distinguishes goods and services from the similar goods and services of others. A trademark is a symbol that distinguishes goods and services from the similar goods and services of others. A trademark is a symbol which distinguishes the goods and services of a company from the similar goods and services of other companies. A trademark acts as a means of distinction in the market. A trademark is also an exclusive right. It gives the holder the exclusive right to use the mark in the marketing, packaging or business documents of the goods or services or in any other way, including orally. There are different types of trademarks. A trademark can, for example be, a word, figure, slogan or even a sound. Property Value When you register your trademark, you will obtain protection for it for ten years. The protection provided by registration begins on the date of application and can be renewed every ten years.
+                    keyword:
+                      type: Property
+                      value: []
+                    sector:
+                      type: Property
+                      value:
+                      - A1.1.5
+                      - A1.1.6
+                      - A1.1.9
+                    thematicArea:
+                      type: Property
+                      value:
+                      - social
+                      - protection
+                      - health
+                      - recreation
+                      - culture and religion
+                      - family
+                      - traveling
+                      - economic
+                      - affairs
+                      - tax
+                      - staff
+                      - environment
+                    publicServiceType:
+                      type: Property
+                      value:
+                      - Public Service
+                    language:
+                      type: Property
+                      value:
+                      - http://publications.europa.eu/resource/authority/language/ENG
+                    status:
+                      type: Property
+                      value: UnderDevelopment
+                    spatial:
+                      type: Property
+                      value:
+                      - http://publications.europa.eu/resource/authority/atu/FIN
+                    processingTime:
+                      type: Property
+                      value:
+                        '@type': Date-time
+                        '@value': P2Y9M5DT6H5M20S
+                    isGroupedBy:
+                      type: Relationship
+                      value:
+                      - http://europa.eu/youreurope/businessOntology#start-grow
+                    hasCriterion:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:CriterionRequirement:4157c56b-754b-4f92-b4b1-0256b9a472d2
+                      - urn:ngsi-ld:CPSV-AP:CriterionRequirement:4157c56b-754b-5d34-b4b1-0256b9a472d2
+                    hasCompetentAuthority:
+                      type: Relationship
+                      value: urn:ngsi-ld:CPSV-AP:PublicOrganization:8566c45a-8b9e-46d5-8371-81c8ad002362
+                    hasInput:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:Evidence:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                      - urn:ngsi-ld:CPSV-AP:Evidence:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    follows:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:Rule:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                      - urn:ngsi-ld:CPSV-AP:Rule:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    hasContactPoint:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:ContactPoint:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                      - urn:ngsi-ld:CPSV-AP:ContactPoint:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    hasCost:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:Cost:8566c45a-8b9e-46d5-8371-81c8ad0cced5
+                      - urn:ngsi-ld:CPSV-AP:Cost:8566c45a-5a3e-2d9a-8371-81c8ad0cced5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+components:
+  schemas:
+    PublicService:
+      $ref: https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/model.yaml#/PublicService
