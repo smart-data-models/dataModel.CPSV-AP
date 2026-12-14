@@ -7,7 +7,7 @@ Version: 0.0.2
 The Cost class represents any costs related to the execution of a Public Service that the Agent consuming it needs to pay.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/Cost/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.CPSV-AP/blob/master/Cost/doc/spec.md)
 

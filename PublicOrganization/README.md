@@ -7,7 +7,7 @@ Version: 0.0.1
 The CPSV-AP reuses the Core Public Organization Vocabulary (https://joinup.ec.europa.eu/asset/cpov/asset_release/all) that defines the concept of a Public Organization and associated properties and relationships. It is largely based on the W3C Organization Ontology (http://www.w3.org/TR/vocab-org).
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/PublicOrganization/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/PublicOrganization/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.CPSV-AP/blob/master/PublicOrganization/doc/spec.md)
 

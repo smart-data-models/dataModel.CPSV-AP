@@ -9,7 +9,7 @@ A Public Service is a mandatory or discretionary set of activities performed, or
 The property type, whose URI is dct:type in the CPSV-AP v2.2.1 specification is translated to publicServiceType to resolve ambiguity with property type from ETSI NGSI-LD core context.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.CPSV-AP/PublicService/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.CPSV-AP/blob/master/PublicService/doc/spec.md)
 
