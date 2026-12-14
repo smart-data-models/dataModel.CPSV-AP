@@ -1,52 +1,95 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Rule: 
-      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/model.yaml#/Rule"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/swagger.yaml
 info:
-  description:  |
-    The Rule class represents a document that sets out the specific rules, guidelines or procedures that the Public Service follows. It includes the terms of service, licence, and authentication requirements of the Public Service.
   title: Rule
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Rule
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/examples/example-normalized.jsonld"
+  description: The Rule class represents a document that sets out the specific rules, guidelines or procedures that the Public Service follows. It includes the terms of service, licence, and authentication requirements of the Public Service.
+  version: 0.0.1
+externalDocs:
+  description: Rule data model
+  url: https://github.com/smart-data-models/dataModel.CPSV-AP/tree/master/Rule
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRuleEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Rule
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Rule'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:Rule:7e331270-c97d-4ee9-ab29-693f9dc75a3c
+                    type: Rule
+                    identifier: Rule7e331270c97d4ee9ab29693f9dc75a3c
+                    name: DEFAULT NAME
+                    description: The mayor of the municipality or his/her authorised representative checks whether the signature to be legalised corresponds to that of the person whose identity is being established. A signature on a white sheet of paper can never be legalised.
+                    language:
+                    - http://publications.europa.eu/resource/authority/language/ENG
+                    implements:
+                    - urn:ngsi-ld:CPSV-AP:LegalResource:7e331270-8b9e-46d5-8371-81c8ad0cced5
+                    - urn:ngsi-ld:CPSV-AP:LegalResource:7e331271-5a3e-2d9a-8371-81c8ad0cced5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:Rule:7e331270-c97d-4ee9-ab29-693f9dc75a3c
+                    type: Rule
+                    identifier:
+                      type: Property
+                      value: Rule7e331270c97d4ee9ab29693f9dc75a3c
+                    name:
+                      type: Property
+                      value: DEFAULT NAME
+                    description:
+                      type: Property
+                      value: The mayor of the municipality or his/her authorised representative checks whether the signature to be legalised corresponds to that of the person whose identity is being established. A signature on a white sheet of paper can never be legalised.
+                    language:
+                      type: Property
+                      value:
+                      - http://publications.europa.eu/resource/authority/language/ENG
+                    implements:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:LegalResource:7e331270-8b9e-46d5-8371-81c8ad0cced5
+                      - urn:ngsi-ld:CPSV-AP:LegalResource:7e331271-5a3e-2d9a-8371-81c8ad0cced5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+components:
+  schemas:
+    Rule:
+      $ref: https://smart-data-models.github.io/dataModel.CPSV-AP/Rule/model.yaml#/Rule

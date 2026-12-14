@@ -1,52 +1,211 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Address: 
-      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Address/model.yaml#/Address"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.CPSV-AP/Address/swagger.yaml
 info:
-  description:  |
-    Description of the data model Address from the version 3.2.0 of original CPSV-AP
   title: Address
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Address
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Address/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/Address/examples/example-normalized.jsonld"
+  description: Description of the data model Address from the version 3.2.0 of original CPSV-AP
+  version: 0.0.1
+externalDocs:
+  description: Address data model
+  url: https://github.com/smart-data-models/dataModel.CPSV-AP/tree/master/Address
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAddressEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Address
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Address'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/Address/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Address:id:HCJC:40619188
+                    type: Address
+                    dateCreated: '2001-02-13T19:16:04Z'
+                    dateModified: '2001-03-04T03:30:45Z'
+                    source: ''
+                    name: address name
+                    alternateName: ''
+                    description: Address description
+                    dataProvider: ''
+                    owner:
+                    - urn:ngsi-ld:Address:items:TFSN:42356834
+                    - urn:ngsi-ld:Address:items:XAXT:64971602
+                    seeAlso:
+                    - urn:ngsi-ld:Address:items:BDLK:56181822
+                    location:
+                      type: Point
+                      coordinates:
+                      - 52.5209563
+                      - 13.3256918
+                    address:
+                      streetAddress: Franklinstrasse
+                      addressLocality: Berlin
+                      addressRegion: Berlin
+                      addressCountry: germany
+                      postalCode: '10583'
+                      postOfficeBoxNumber: ''
+                      streetNr: '13'
+                      district: ''
+                    areaServed: berlin
+                    addressID:
+                    - ''
+                    adminUnitL1:
+                    - GER
+                    adminUnitL2:
+                    - Berlin
+                    fullAddress:
+                    - Berlin. Franklinstrasse 13
+                    locatorName:
+                    - ''
+                    postCode:
+                    - '10583'
+                    postName:
+                    - Berlin centre
+                    poBox:
+                    - ''
+                    thoroughfare:
+                    - ''
+                    addressArea:
+                    - S
+                    - Ra
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/Address/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Address:id:HCJC:40619188
+                    type: Address
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2001-02-13T19:16:04Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2001-03-04T03:30:45Z'
+                    source:
+                      type: Property
+                      value: ''
+                    name:
+                      type: Property
+                      value: address name
+                    alternateName:
+                      type: Property
+                      value: ''
+                    description:
+                      type: Property
+                      value: Address description
+                    dataProvider:
+                      type: Property
+                      value: ''
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Address:items:TFSN:42356834
+                      - urn:ngsi-ld:Address:items:XAXT:64971602
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Address:items:BDLK:56181822
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 52.5209563
+                        - 13.3256918
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Franklinstrasse
+                        addressLocality: Berlin
+                        addressRegion: Berlin
+                        addressCountry: germany
+                        postalCode: '10583'
+                        postOfficeBoxNumber: ''
+                        streetNr: '13'
+                        district: ''
+                    areaServed:
+                      type: Property
+                      value: berlin
+                    addressArea:
+                      type: Property
+                      value:
+                      - S
+                      - Ra
+                    addressID:
+                      type: Property
+                      value:
+                      - ''
+                    adminUnitL1:
+                      type: Property
+                      value:
+                      - GER
+                    adminUnitL2:
+                      type: Property
+                      value:
+                      - Berlin
+                    fullAddress:
+                      type: Property
+                      value:
+                      - Berlin. Franklinstrasse 13
+                    locatorName:
+                      type: Property
+                      value:
+                      - ''
+                    postCode:
+                      type: Property
+                      value:
+                      - '10583'
+                    postName:
+                      type: Property
+                      value:
+                      - Berlin centre
+                    poBox:
+                      type: Property
+                      value:
+                      - ''
+                    thoroughfare:
+                      type: Property
+                      value:
+                      - ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+components:
+  schemas:
+    Address:
+      $ref: https://smart-data-models.github.io/dataModel.CPSV-AP/Address/model.yaml#/Address

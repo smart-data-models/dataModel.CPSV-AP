@@ -1,52 +1,95 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    LifeEvent: 
-      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/LifeEvent/model.yaml#/LifeEvent"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.CPSV-AP/LifeEvent/swagger.yaml
 info:
-  description:  |
-    The Life Event class represents an important event or situations in a citizen's life where public services may be required. Note the scope: an individual will encounter any number of 'events' in the general sense of the word. In the context of the CPSV-AP, the Life Event class only represents an event for which a Public Service is related. For example, a couple becoming engaged is not a CPSV-AP Life Event, getting married is, since only the latter has any relevance to public services.
   title: LifeEvent
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - LifeEvent
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/LifeEvent/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CPSV-AP/LifeEvent/examples/example-normalized.jsonld"
+  description: 'The Life Event class represents an important event or situations in a citizen''s life where public services may be required. Note the scope: an individual will encounter any number of ''events'' in the general sense of the word. In the context of the CPSV-AP, the Life Event class only represents an event for which a Public Service is related. For example, a couple becoming engaged is not a CPSV-AP Life Event, getting married is, since only the latter has any relevance to public services.'
+  version: 0.0.1
+externalDocs:
+  description: LifeEvent data model
+  url: https://github.com/smart-data-models/dataModel.CPSV-AP/tree/master/LifeEvent
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getLifeEventEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - LifeEvent
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/LifeEvent'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/LifeEvent/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:LifeEvent:4157c56b-754b-4f92-b4b1-0256b9a472a2
+                    type: LifeEvent
+                    identifier: http://cefat4cities.crosslang.com/content/LifeEvent0e1037aafacc4fc39ee14d3c4391cc78
+                    name: Life Event in the city
+                    eventType:
+                    - Starting education
+                    description: This life event groups any public service related to education, for example pre-school education, elementary school, higher education and university…
+                    relatedService:
+                    - urn:ngsi-ld:CPSV-AP:PublicService:8566f45a-8b9e-46d5-8371-81c6dd0ddad5
+                    - urn:ngsi-ld:CPSV-AP:PublicService:8566f45a-5a3e-2d9a-8371-81c6ad0ddad5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CPSV-AP/LifeEvent/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPSV-AP:LifeEvent:4157c56b-754b-4f92-b4b1-0256b9a472a2
+                    type: LifeEvent
+                    identifier:
+                      type: Property
+                      value: http://cefat4cities.crosslang.com/content/LifeEvent0e1037aafacc4fc39ee14d3c4391cc78
+                    name:
+                      type: Property
+                      value: Life Event in the city
+                    eventType:
+                      type: Property
+                      value:
+                      - Starting education
+                    description:
+                      type: Property
+                      value: This life event groups any public service related to education, for example pre-school education, elementary school, higher education and university…
+                    relatedService:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:CPSV-AP:PublicService:8566f45a-8b9e-46d5-8371-81c6dd0ddad5
+                      - urn:ngsi-ld:CPSV-AP:PublicService:8566f45a-5a3e-2d9a-8371-81c6ad0ddad5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.CPSV-AP/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CPSV-AP/master/context.jsonld
+components:
+  schemas:
+    LifeEvent:
+      $ref: https://smart-data-models.github.io/dataModel.CPSV-AP/LifeEvent/model.yaml#/LifeEvent
